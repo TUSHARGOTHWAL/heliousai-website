@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team | HeliousAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --orange: #ff9500;
+            --orange-deep: #f07800;
+            --ink: #0b0b0c;
+            --muted: #6b6b70;
+            --line: rgba(0, 0, 0, 0.08);
+            --mono: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            background: #fff;
+            color: #111;
+            overflow-x: hidden;
+        }
+
+        a { color: inherit; }
+
+        button { font-family: inherit; }
+
+        /* nav: same glass bar as the homepage */
+        nav {
+            position: fixed;
+            inset: 0 0 auto 0;
+            height: 75px;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 10.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        nav::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: rgba(60, 61, 63, 0.7);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            transition: background 0.3s ease;
+        }
+
+        nav.menu-open::before { background: rgba(11, 11, 12, 0.98); }
+
+        .nav-logo img { height: 30px; display: block; }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.current { color: var(--orange); }
+
+        .nav-right { display: flex; flex-direction: column; }
+
+        .nav-demo {
+            background: var(--orange);
+            color: #fff;
+            border-radius: 5px;
+            padding: 0.5rem 1.2rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            background: none;
+            border: 0;
+            padding: 6px 0;
+        }
+
+        .menu-toggle span {
+            width: 22px;
+            height: 2px;
+            background: #fff;
+            border-radius: 2px;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); }
+        .menu-toggle.active span:nth-child(2) { opacity: 0; }
+        .menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
+
+        /* profile hero */
+        .profile {
+            padding: 140px 40px 90px;
+            max-width: 1320px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+            gap: 72px;
+            align-items: start;
+        }
+
+        .portrait {
+            position: sticky;
+            top: 110px;
+            aspect-ratio: 4 / 5;
+            border-radius: 28px;
+            overflow: hidden;
+            background: linear-gradient(160deg, #ffb340 0%, #ff8a00 55%, #f25c1f 100%);
+            isolation: isolate;
+        }
+
+        .portrait::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+            background-size: 44px 44px;
+            -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%);
+            mask-image: linear-gradient(180deg, #000, transparent 85%);
+            z-index: -1;
+        }
+
+        .portrait img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            animation: rise 1s cubic-bezier(.2, .7, .2, 1) both;
+        }
+
+        @keyframes rise {
+            from { opacity: 0; transform: scale(1.06); }
+            to { opacity: 1; transform: none; }
+        }
+
+        .portrait .tag {
+            position: absolute;
+            left: 20px;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #333;
+        }
+
+        .portrait .tag b { color: var(--orange-deep); font-weight: 500; }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--orange-deep);
+        }
+
+
+        .info h1 {
+            margin: 22px 0 18px;
+            font-size: clamp(2.8rem, 6vw, 5.2rem);
+            font-weight: 700;
+            letter-spacing: -0.045em;
+            line-height: 0.98;
+        }
+
+        .info .lead {
+            font-size: 1.35rem;
+            line-height: 1.5;
+            color: #333;
+            max-width: 640px;
+            letter-spacing: -0.01em;
+        }
+
+        .socials {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 34px 0 56px;
+        }
+
+        .social {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 18px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .social svg { width: 16px; height: 16px; fill: currentColor; }
+
+        .social:hover {
+            background: #111;
+            color: #fff;
+            border-color: #111;
+            transform: translateY(-2px);
+        }
+
+        .social.primary {
+            background: var(--orange);
+            border-color: var(--orange);
+            color: #000;
+        }
+
+        .social.primary:hover { background: #111; border-color: #111; color: #fff; }
+
+        .block {
+            border-top: 1px solid var(--line);
+            padding: 34px 0;
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 32px;
+        }
+
+        .block h2 {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            padding-top: 4px;
+        }
+
+        .block p {
+            font-size: 1.05rem;
+            line-height: 1.75;
+            color: #333;
+        }
+
+        .block p + p { margin-top: 14px; }
+
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+        .chip {
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: #f4f2ee;
+            font-size: 0.88rem;
+            font-weight: 500;
+        }
+
+        .timeline { list-style: none; }
+
+        .timeline li {
+            display: grid;
+            grid-template-columns: 90px 1fr;
+            gap: 20px;
+            padding: 14px 0;
+            border-bottom: 1px dashed var(--line);
+        }
+
+        .timeline li:last-child { border-bottom: 0; }
+
+        .timeline time {
+            font-family: var(--mono);
+            font-size: 0.8rem;
+            color: var(--orange-deep);
+            padding-top: 2px;
+        }
+
+        .timeline b { display: block; font-weight: 600; }
+        .timeline span { color: var(--muted); font-size: 0.95rem; }
+
+        .placeholder { color: #a0a0a6 !important; font-style: italic; }
+
+        /* other members */
+        .others {
+            background: #f6f5f2;
+            padding: 90px 40px 110px;
+        }
+
+        .others-inner { max-width: 1320px; margin: 0 auto; }
+
+        .others h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin: 18px 0 32px;
+        }
+
+        .others-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .o-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 14px 24px 14px 14px;
+            border-radius: 20px;
+            background: #fff;
+            border: 1px solid var(--line);
+            text-decoration: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .o-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.07);
+        }
+
+        .o-card .ph {
+            width: 84px;
+            height: 84px;
+            border-radius: 16px;
+            background: linear-gradient(160deg, #ffb340, #f25c1f);
+            overflow: hidden;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .o-card .ph img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .o-card b { display: block; font-size: 1.1rem; font-weight: 600; }
+        .o-card span { color: var(--muted); font-size: 0.9rem; }
+
+        .o-card .go {
+            margin-left: auto;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--line);
+            display: grid;
+            place-items: center;
+            transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+        }
+
+        .o-card:hover .go { background: #111; color: #fff; transform: rotate(45deg); }
+
+        footer {
+            background: #000;
+            color: #bbb;
+            text-align: center;
+            font-size: 13px;
+            padding: 30px 20px;
+        }
+
+        .notfound { padding: 200px 40px; text-align: center; }
+
+        @media (max-width: 1024px) {
+            nav { padding: 0 1.5rem; height: 60px; }
+            .nav-logo img { height: 26px; }
+            .nav-links { gap: 1.3rem; }
+            .profile { grid-template-columns: 1fr; gap: 40px; padding: 100px 20px 60px; }
+            .portrait { position: relative; top: 0; max-width: 480px; }
+        }
+
+        @media (max-width: 640px) {
+            .block { grid-template-columns: 1fr; gap: 14px; }
+            .others { padding: 60px 20px 80px; }
+            .others-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 0 1.1rem; height: 56px; }
+            .nav-logo img { height: 22px; }
+            .menu-toggle { display: flex; }
+            .nav-menu {
+                position: fixed;
+                top: 56px; left: 0; right: 0; bottom: 0;
+                padding: 18px 24px 140px;
+                background: radial-gradient(120% 60% at 100% 0%, rgba(255, 149, 0, 0.16), transparent 60%), #0b0b0c;
+                overflow-y: auto;
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-10px);
+                transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s linear 0.35s;
+            }
+            .nav-menu.active {
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                transition: opacity 0.35s ease, transform 0.35s ease;
+            }
+            .nav-links { flex-direction: column; gap: 0; }
+            .nav-links li { border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+            .nav-links a {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 15px 2px;
+                font-size: 1.3rem;
+                font-weight: 600;
+                letter-spacing: -0.02em;
+            }
+            .nav-links a::after { content: '\2197'; font-size: 1rem; color: rgba(255, 255, 255, 0.35); }
+            .nav-right {
+                position: fixed;
+                left: 0; right: 0; bottom: 0;
+                gap: 14px;
+                padding: 20px 24px calc(24px + env(safe-area-inset-bottom));
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+            }
+            .nav-right.active { opacity: 1; visibility: visible; transition: opacity 0.35s ease 0.15s; }
+            .nav-demo { padding: 13px 20px; font-size: 1rem; border-radius: 999px; color: #000; }
+            .nav-right::after { content: 'prakhar@heliousai.com'; text-align: center; font-size: 0.85rem; color: rgba(255, 255, 255, 0.45); }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a class="nav-logo" href="index.html"><img src="assets/logo-white.png" alt="HeliousAI"></a>
+        <div class="nav-menu">
+            <ul class="nav-links">
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#solutions">Solutions</a></li>
+                <li><a href="roadmap.html">Technology</a></li>
+                <li><a href="index.html#mission">Mission</a></li>
+                <li><a href="index.html#team" class="current">Team</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+        <div class="nav-right">
+            <a class="nav-demo" href="mailto:prakhar@heliousai.com?subject=HeliousAI%20%E2%80%94%20Demo%20request">Get in Touch</a>
+        </div>
+        <button class="menu-toggle" aria-label="Menu" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+    </nav>
+
+    <main id="profile"></main>
+
+    <section class="others">
+        <div class="others-inner">
+            <span class="eyebrow">Also on the team</span>
+            <h3>Meet the others</h3>
+            <div class="others-grid" id="others"></div>
+        </div>
+    </section>
+
+    <footer>© 2026 HeliousAI Pvt. Ltd. All rights reserved.<br>A Make in India Initiative.</footer>
+
+    <script>
+        /* ------------------------------------------------------------------
+           TEAM DATA — edit this to update every profile page.
+           Anything in `placeholder: true` fields renders greyed-out until
+           real content is filled in. Social links set to '' are hidden.
+           ------------------------------------------------------------------ */
+        const TEAM = {
+            prakhar: {
+                name: 'Prakhar Tripathi',
+                role: 'Founder & CEO',
+                photo: 'prakhar-removedbg.png',
+                lead: 'Building perception-first physical AI for Indian defence. My code is deployed with the Indian Army.',
+                about: [
+                    'I started HeliousAI to turn a research project into a product the armed forces can rely on. Today our perception systems have been tested with the Indian Army in live operation conditions, and I lead the company’s product, partnerships and direction.',
+                    'Before HeliousAI I worked across Generative AI and Web3 as a builder and growth specialist, shipping products, writing, growing communities and closing partnerships. I have delivered 20+ sessions on AI and Web3 and organised 40+ events across India, which gave me one of the strongest student networks in the country.',
+                    'I work with Generative AI, smart contracts and the MERN stack. Away from code, I spend my time on photography, filmmaking, debating and writing.',
+                ],
+                timeline: [
+                    { when: 'Award', title: 'Indian Army National Merit Scholarship Awardee', text: 'Two times' },
+                    { when: 'Exam', title: 'Qualified UPSC NDA 149', text: '' },
+                    { when: 'Award', title: 'Campus to Market', text: '₹10 Lakh award, Delhi Startup Yuva Festival 2026' },
+                    { when: 'Field', title: 'Code deployed with the Indian Army', text: '' },
+                ],
+                socials: { linkedin: 'https://www.linkedin.com/in/he2plus/', x: 'https://x.com/he2plus', email: 'prakhar@heliousai.com' },
+            },
+            tushar: {
+                name: 'Tushar Gothwal',
+                role: 'Co-founder & COO',
+                photo: 'assets/team-tushar.webp',
+                lead: 'AI and software engineer building mission-ready intelligence for Indian defence.',
+                about: [
+                    'At HeliousAI I run operations and work end to end on our systems, building the software and fusing it with the hardware, from the AI models to the tools our users work with in the field. My focus is turning advanced research into intelligence that holds up in real security and strategic operations.',
+                    'Before this I was an AI full stack developer at the Indian Space Association (ISpA), where I worked inside India’s defence and space ecosystem alongside industry partners and emerging technology programmes. I have also worked as a defence analyst at Vishwasutra, which shaped how I think about what the forces actually need.',
+                ],
+                timeline: [
+                    { when: 'Now', title: 'Co-founder & COO, HeliousAI', text: '' },
+                    { when: 'Award', title: 'Campus to Market', text: '₹10 Lakh award, Delhi Startup Yuva Festival 2026' },
+                    { when: 'Before', title: 'AI Full Stack Developer, Indian Space Association (ISpA)', text: '' },
+                    { when: 'Before', title: 'Defence Analyst, Vishwasutra', text: '' },
+                ],
+                socials: { linkedin: 'https://www.linkedin.com/in/tushar-gothwal-here/', x: 'https://x.com/TusharGothwal03', email: 'tushargothwal03@gmail.com' },
+            },
+            ravinder: {
+                name: 'Ravinder Pal',
+                role: 'Chief Visionary Officer',
+                photo: 'assets/team-ravinder.webp',
+                lead: 'Leader, aviator, engineer, investor and professor, shaping the long-term vision of HeliousAI.',
+                about: [
+                    'I have spent my life moving between worlds that are usually kept apart: engineering and capital, cockpits and boardrooms, laboratories and policy, classrooms and mountains.',
+                    'That journey has taken me through technology and enterprise transformation, aviation and institution building, and later into venture capital and deep-tech investing. Today, much of my work sits where defence, space, aerospace, aviation, strategic technology, capital and public policy converge: building companies, shaping institutions, backing founders and helping consequential technologies move from invention to deployment, industrial scale and sovereign capability.',
+                    'Across all of it, one lesson keeps returning: technology rarely succeeds on science alone. Engineering, manufacturing, regulation, institutions, capital and markets run on different clocks, and progress happens when enough of them converge at the right moment.',
+                    'Aviation taught me that physics does not negotiate with reputation. Rescue and humanitarian flying taught me that consequence is ultimately human. I teach for much the same reason I keep building: to remain curious.',
+                    'What matters, ultimately, is whether what we build enlarges what people, and nations, are capable of becoming.',
+                ],
+                timeline: [
+                    { when: 'Alumni', title: 'Harvard', text: '' },
+                    { when: 'Alumni', title: 'Microsoft', text: '' },
+                    { when: 'Industry', title: 'Accenture, Tata, Wipro', text: '' },
+                    { when: 'Aviation', title: 'Singapore Airlines', text: '' },
+                    { when: 'Venture', title: 'Kalaari', text: '' },
+                    { when: 'Service', title: 'Red Cross', text: '' },
+                ],
+                socials: { linkedin: 'https://www.linkedin.com/in/ravinps/', x: 'https://x.com/ravinps', email: '' },
+            },
+        };
+
+        const ICONS = {
+            linkedin: '<svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>',
+            x: '<svg viewBox="0 0 24 24"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.63 7.58H.49l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41z"/></svg>',
+            email: '<svg viewBox="0 0 24 24"><path d="M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm10 8.4L22 6.5V6H2v.5l10 5.9zM2 8.8V18h20V8.8l-10 5.9L2 8.8z"/></svg>',
+        };
+
+        function toggleMenu() {
+            const open = !document.querySelector('.nav-menu').classList.contains('active');
+            document.querySelector('.nav-menu').classList.toggle('active', open);
+            document.querySelector('.nav-right').classList.toggle('active', open);
+            document.querySelector('.menu-toggle').classList.toggle('active', open);
+            document.querySelector('nav').classList.toggle('menu-open', open);
+            document.body.style.overflow = open ? 'hidden' : '';
+        }
+
+        const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const isPh = s => /placeholder/i.test(s);
+
+        const id = new URLSearchParams(location.search).get('m');
+        const m = TEAM[id];
+        const root = document.getElementById('profile');
+
+        if (!m) {
+            root.innerHTML = '<div class="notfound"><h1>Team member not found</h1><p style="margin-top:12px"><a href="index.html#team">Back to the team</a></p></div>';
+        } else {
+            document.title = m.name + ', ' + m.role + ' | HeliousAI';
+            const s = m.socials;
+            const socials = [
+                s.linkedin && `<a class="social primary" href="${esc(s.linkedin)}" target="_blank" rel="noopener">${ICONS.linkedin}LinkedIn</a>`,
+                s.x && `<a class="social" href="${esc(s.x)}" target="_blank" rel="noopener">${ICONS.x}X / Twitter</a>`,
+                s.email && `<a class="social${s.linkedin ? '' : ' primary'}" href="mailto:${esc(s.email)}">${ICONS.email}${esc(s.email)}</a>`,
+            ].filter(Boolean).join('') || '<span class="social placeholder">Social links coming soon</span>';
+
+            root.innerHTML = `
+                <section class="profile">
+                    <div class="portrait">
+                        <img src="${esc(m.photo)}" alt="${esc(m.name)}">
+                        <div class="tag"><span>HeliousAI</span><b>${esc(m.role)}</b></div>
+                    </div>
+                    <div class="info">
+                        <span class="eyebrow">${esc(m.role)}</span>
+                        <h1>${esc(m.name)}</h1>
+                        <p class="lead">${esc(m.lead)}</p>
+                        <div class="socials">${socials}</div>
+
+                        ${m.about && m.about.length ? `<div class="block">
+                            <h2>About</h2>
+                            <div>${m.about.map(p => `<p>${esc(p)}</p>`).join('')}</div>
+                        </div>` : ''}
+                        <div class="block">
+                            <h2>Highlights</h2>
+                            <ul class="timeline">${m.timeline.map(t => `
+                                <li class="${isPh(t.title) ? 'placeholder' : ''}">
+                                    <time>${esc(t.when)}</time>
+                                    <div><b>${esc(t.title)}</b>${t.text ? `<span>${esc(t.text)}</span>` : ''}</div>
+                                </li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                </section>`;
+        }
+
+        document.getElementById('others').innerHTML = Object.entries(TEAM)
+            .filter(([k]) => k !== id)
+            .map(([k, o]) => `
+                <a class="o-card" href="team.html?m=${k}">
+                    <div class="ph"><img src="${esc(o.photo)}" alt=""></div>
+                    <div><b>${esc(o.name)}</b><span>${esc(o.role)}</span></div>
+                    <span class="go">&#8599;</span>
+                </a>`).join('');
+    </script>
+</body>
+</html>

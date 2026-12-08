@@ -5,11 +5,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HeliousAI - Defense AI Innovation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
         }
 
         html {
@@ -18,7 +25,8 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            -webkit-font-smoothing: antialiased;
             overflow-x: hidden;
             background: #fff;
             width: 100%;
@@ -37,11 +45,23 @@
             align-items: center;
             justify-content: space-between;
             padding: 0 10.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        nav::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: -1;
             background: rgba(60, 61, 63, 0.7);
             backdrop-filter: blur(20px) saturate(180%);
             -webkit-backdrop-filter: blur(20px) saturate(180%);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            transition: background 0.3s ease;
+        }
+
+        nav.menu-open::before {
+            background: rgba(11, 11, 12, 0.98);
         }
 
         .nav-logo {
@@ -54,9 +74,9 @@
         }
 
         .nav-logo img {
-            height: 80px;
+            height: 30px;
             width: auto;
-            object-fit: contain;
+            display: block;
         }
 
         .nav-center {
@@ -201,7 +221,7 @@
         }
 
         .hero h1 {
-            font-size: 4.5rem;
+            font-size: 3.9rem;
             font-weight: 700;
             line-height: 1.1;
             margin-bottom: 1.5rem;
@@ -221,6 +241,30 @@
             color: rgba(255, 255, 255, 0.95);
             text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
         }
+
+        .see-more {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            margin-top: 0.4rem;
+            padding: 0.55rem 1.3rem;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 999px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.72rem;
+            font-weight: 400;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            text-decoration: none;
+            animation: see-more-nudge 2.6s ease-in-out infinite;
+            transition: color 0.3s, border-color 0.3s;
+        }
+        .see-more svg { width: 10px; height: 7px; fill: none; stroke: currentColor; stroke-width: 1.2; }
+        .see-more:hover { color: #fff; border-color: rgba(255, 149, 0, 0.6); }
+        @keyframes see-more-nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+        @media (prefers-reduced-motion: reduce) { .see-more { animation: none; } }
 
         .hero-buttons {
             display: flex;
@@ -1069,7 +1113,7 @@
                 padding: 0 1.5rem;
             }
             .nav-logo img {
-                height: 40px;
+                height: 26px;
             }
             .section-wrapper {
                 grid-template-columns: 1fr;
@@ -1116,80 +1160,138 @@
 
         @media (max-width: 768px) {
             nav {
-                padding: 0 1rem;
-                height: 55px;
+                padding: 0 1.1rem;
+                height: 56px;
             }
             .nav-logo img {
-                height: 38px;
+                height: 22px;
             }
+            .menu-toggle span {
+                width: 22px;
+                height: 2px;
+            }
+            .menu-toggle { gap: 6px; }
+            .menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); }
+            .menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
             .nav-center {
-                    position: fixed;
-                    top: 55px;
-                    left: -100%;
-                    width: 100%;
-                    height: calc(100vh - 55px - 80px);
-                    background: rgba(10, 25, 47, 0.95);
-                    backdrop-filter: blur(30px) saturate(180%);
-                    -webkit-backdrop-filter: blur(30px) saturate(180%);
-                    flex-direction: column;
-                    justify-content: flex-start;
-                    padding: 2rem 1.5rem;
-                    gap: 1.5rem;
-                    transition: left 0.3s ease;
-                    margin: 0;
-                    overflow-y: auto;
-                    overflow-x: hidden;
-                    box-sizing: border-box;
+                position: fixed;
+                top: 56px;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                margin: 0;
+                padding: 18px 24px 140px;
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: stretch;
+                gap: 0;
+                background:
+                    radial-gradient(120% 60% at 100% 0%, rgba(255, 149, 0, 0.16), transparent 60%),
+                    #0b0b0c;
+                overflow-y: auto;
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-10px);
+                transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s linear 0.35s;
             }
             .nav-center.active {
-                left: 0;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                transition: opacity 0.35s ease, transform 0.35s ease;
             }
             .nav-links {
                 flex-direction: column;
-                gap: 1.5rem;
+                align-items: stretch;
+                gap: 0;
                 width: 100%;
             }
+            .nav-links li {
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+                opacity: 0;
+                transform: translateY(12px);
+                transition: opacity 0.45s ease, transform 0.45s ease;
+            }
+            .nav-center.active .nav-links li { opacity: 1; transform: none; }
+            .nav-center.active .nav-links li:nth-child(1) { transition-delay: 0.05s; }
+            .nav-center.active .nav-links li:nth-child(2) { transition-delay: 0.09s; }
+            .nav-center.active .nav-links li:nth-child(3) { transition-delay: 0.13s; }
+            .nav-center.active .nav-links li:nth-child(4) { transition-delay: 0.17s; }
+            .nav-center.active .nav-links li:nth-child(5) { transition-delay: 0.21s; }
+            .nav-center.active .nav-links li:nth-child(6) { transition-delay: 0.25s; }
             .nav-links a {
-                font-size: 1.1rem;
-                width: 100%;
-                text-align: center;
-                padding: 0.5rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 15px 2px;
+                font-size: 1.3rem;
+                font-weight: 600;
+                letter-spacing: -0.02em;
+                color: #fff;
             }
+            .nav-links a::after {
+                content: '\2197';
+                font-size: 1.1rem;
+                color: rgba(255, 255, 255, 0.35);
+                transition: color 0.25s ease, transform 0.25s ease;
+            }
+            .nav-links a:hover, .nav-links a:active { color: #ff9500; }
+            .nav-links a:hover::after, .nav-links a:active::after { color: #ff9500; transform: rotate(45deg); }
             .nav-right {
                 position: fixed;
-                bottom: 0;
                 left: 0;
-                width: 100%;
-                display: none;
+                right: 0;
+                bottom: 0;
+                display: flex;
                 flex-direction: column;
-                gap: 0.8rem;
+                gap: 14px;
+                padding: 20px 24px calc(24px + env(safe-area-inset-bottom));
                 z-index: 1001;
-                padding: 1.5rem;
-                background: rgba(10, 25, 47, 0.95);
-                backdrop-filter: blur(30px) saturate(180%);
-                -webkit-backdrop-filter: blur(30px) saturate(180%);
-                box-sizing: border-box;
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(16px);
+                transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s linear 0.35s;
             }
             .nav-right.active {
-                display: flex;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                transition: opacity 0.35s ease 0.15s, transform 0.35s ease 0.15s;
             }
-            .nav-right:not(.active) {
-                display: none;
-            }
-           
+            .nav-login { display: none; }
             .nav-demo {
-                padding: -1.0rem 3rem;
-                font-size: 1rem;
                 width: 100%;
-                box-sizing: border-box;
-                
+                padding: 13px 20px;
+                font-size: 1rem;
+                border-radius: 999px;
+                color: #000;
+            }
+            .nav-right::after {
+                content: 'prakhar@heliousai.com';
+                text-align: center;
+                font-size: 0.85rem;
+                color: rgba(255, 255, 255, 0.45);
             }
             .menu-toggle {
                 display: flex;
             }
+            /* shorter hero on phones so the drone in the video isn't cropped away */
+            .hero {
+                height: 60vh;
+                height: 60svh;
+                min-height: 420px;
+                align-items: flex-end;
+                padding: 56px 0 26px;
+            }
+            .hero::before {
+                background: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.1) 45%, rgba(0, 0, 0, 0.75) 100%);
+            }
+            .hero-video {
+                object-position: 50% 45%;
+            }
             .hero h1 {
                 font-size: 2.2rem;
-                margin-bottom: 1rem;
+                margin-bottom: 0;
             }
             .hero p {
                 font-size: 1rem;
@@ -1329,7 +1431,11 @@
                 gap: 20px;
             }
             .insight-card .card-image {
-                height: 180px;
+                height: auto;
+            }
+            .insight-card .card-image img {
+                height: auto;
+                display: block;
             }
             .insight-card .card-content {
                 padding: 20px 18px;
@@ -1441,7 +1547,7 @@
                 font-size: 1.5rem;
             }
             .nav-logo img {
-                height: 35px;
+                height: 24px;
             }
             .quantum-section,
             .focus-section,
@@ -1452,12 +1558,1174 @@
                 padding-right: 15px;
             }
         }
+
+        /* =========================================================
+           V2 ADDITIONS — partners, about, system, field, team
+           ========================================================= */
+        :root {
+            --orange: #ff9500;
+            --orange-deep: #f07800;
+            --ink: #0b0b0c;
+            --ink-2: #141416;
+            --line-dark: rgba(255, 255, 255, 0.09);
+            --line-light: rgba(0, 0, 0, 0.08);
+            --muted-dark: #8a8a90;
+            --muted-light: #6b6b70;
+            --mono: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--orange);
+        }
+
+
+        /* hero badge */
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 14px 7px 8px;
+            margin-bottom: 1.8rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.92);
+        }
+
+        .hero-badge .dot {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--orange);
+            display: grid;
+            place-items: center;
+        }
+
+        .hero-badge .dot::after {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #fff;
+            animation: pulseDot 1.8s ease-in-out infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(0.5); opacity: 0.6; }
+        }
+
+        /* ===== PARTNERS MARQUEE ===== */
+        .partners {
+            background: #fff;
+            padding: 56px 0 48px;
+            border-bottom: 1px solid var(--line-light);
+            overflow: hidden;
+        }
+
+        .partners-label {
+            text-align: center;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--muted-light);
+            margin-bottom: 34px;
+        }
+
+        .marquee {
+            position: relative;
+            display: flex;
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+        }
+
+        .marquee-track {
+            display: flex;
+            align-items: center;
+            gap: 88px;
+            padding-right: 88px;
+            flex-shrink: 0;
+            animation: marquee 38s linear infinite;
+        }
+
+        .marquee:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        .marquee-track img {
+            height: 44px;
+            width: auto;
+            max-width: 170px;
+            object-fit: contain;
+            filter: grayscale(1) contrast(1.1);
+            opacity: 0.55;
+            transition: filter 0.4s ease, opacity 0.4s ease;
+        }
+
+        .marquee-track img.tall { height: 62px; }
+        .marquee-track img.short { height: 34px; }
+
+        .marquee-track img:hover {
+            filter: grayscale(0);
+            opacity: 1;
+        }
+
+        @keyframes marquee {
+            to { transform: translateX(-100%); }
+        }
+
+        /* ===== ABOUT STATEMENT ===== */
+        .statement {
+            background: #fff;
+            padding: 130px 40px 120px;
+        }
+
+        .statement-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .statement h2 {
+            margin-top: 28px;
+            font-size: clamp(2rem, 4.2vw, 3.6rem);
+            font-weight: 600;
+            line-height: 1.12;
+            letter-spacing: -0.035em;
+            color: #111;
+            max-width: 1100px;
+        }
+
+        .statement h2 em {
+            font-style: normal;
+            color: var(--orange);
+        }
+
+        .statement-meta {
+            margin-top: 64px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-top: 1px solid var(--line-light);
+        }
+
+        .statement-meta div {
+            padding: 26px 28px 0 0;
+        }
+
+        .statement-meta div + div {
+            padding-left: 28px;
+            border-left: 1px solid var(--line-light);
+        }
+
+        .statement-meta span {
+            display: block;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            color: var(--muted-light);
+            margin-bottom: 10px;
+        }
+
+        .statement-meta strong {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #111;
+            letter-spacing: -0.01em;
+        }
+
+        /* ===== THE SYSTEM (payload / GCS / drone) ===== */
+        .system {
+            background: var(--ink);
+            color: #fff;
+            padding: 120px 40px 110px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .system-inner {
+            max-width: 1320px;
+            margin: 0 auto;
+        }
+
+        .system-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 56px;
+        }
+
+        .system-head h2 {
+            margin-top: 22px;
+            font-size: clamp(2.2rem, 4vw, 3.5rem);
+            font-weight: 700;
+            line-height: 1.08;
+            letter-spacing: -0.035em;
+        }
+
+        .system-head h2 span { color: var(--orange); }
+
+        .sys-tabs {
+            display: inline-flex;
+            gap: 4px;
+            padding: 5px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--line-dark);
+            flex-shrink: 0;
+        }
+
+        .sys-tab {
+            font: inherit;
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--muted-dark);
+            background: transparent;
+            border: 0;
+            padding: 10px 20px;
+            border-radius: 999px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: color 0.3s ease, background 0.3s ease;
+        }
+
+        .sys-tab small {
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            opacity: 0.7;
+        }
+
+        .sys-tab:hover { color: #fff; }
+
+        .sys-tab.active {
+            background: #fff;
+            color: #000;
+        }
+
+        .sys-tab.active small { color: var(--orange-deep); opacity: 1; }
+
+        .sys-panel {
+            display: none;
+            grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+            gap: 56px;
+            align-items: stretch;
+        }
+
+        .sys-panel.active {
+            display: grid;
+            animation: panelIn 0.6s cubic-bezier(.2, .7, .2, 1);
+        }
+
+        @keyframes panelIn {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: none; }
+        }
+
+        .sys-specs {
+            display: flex;
+            flex-direction: column;
+            padding-top: 8px;
+        }
+
+        .sys-specs .sys-code {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            color: var(--muted-dark);
+            letter-spacing: 0.1em;
+        }
+
+        .sys-specs h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin: 10px 0 14px;
+        }
+
+        .sys-specs > p {
+            font-size: 1rem;
+            line-height: 1.65;
+            color: #b9b9be;
+            max-width: 460px;
+        }
+
+        .spec-table {
+            list-style: none;
+            margin: 34px 0 36px;
+            border-top: 1px solid var(--line-dark);
+        }
+
+        .spec-table li {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 24px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--line-dark);
+            transition: padding 0.3s ease, background 0.3s ease;
+        }
+
+        .spec-table li:hover {
+            padding-left: 10px;
+            padding-right: 10px;
+            background: rgba(255, 149, 0, 0.05);
+        }
+
+        .spec-table .k {
+            font-size: 0.92rem;
+            color: var(--muted-dark);
+            white-space: nowrap;
+        }
+
+        .spec-table .v {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #f2f2f2;
+            text-align: right;
+        }
+
+        .sys-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: auto;
+        }
+
+        .btn-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 22px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .btn-pill:hover { transform: translateY(-2px); }
+
+        .btn-pill.solid { background: var(--orange); color: #000; }
+        .btn-pill.solid:hover { background: #ffaa33; }
+
+        .btn-pill.ghost {
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+        }
+
+        .btn-pill.ghost:hover { border-color: var(--orange); color: var(--orange); }
+
+        .btn-pill .arr { transition: transform 0.25s ease; }
+        .btn-pill:hover .arr { transform: translateX(3px); }
+
+        /* product stage */
+        .sys-stage {
+            position: relative;
+            min-height: 620px;
+            border-radius: 24px;
+            border: 1px solid var(--line-dark);
+            background:
+                radial-gradient(60% 55% at 55% 55%, rgba(255, 149, 0, 0.22), transparent 70%),
+                linear-gradient(180deg, #121214, #0c0c0d);
+            overflow: hidden;
+            display: grid;
+            place-items: center;
+            isolation: isolate;
+        }
+
+        .sys-stage::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+            background-size: 48px 48px;
+            -webkit-mask-image: radial-gradient(75% 70% at 50% 50%, #000 40%, transparent 100%);
+            mask-image: radial-gradient(75% 70% at 50% 50%, #000 40%, transparent 100%);
+            z-index: -1;
+        }
+
+        .stage-corner {
+            position: absolute;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #8a8a90;
+        }
+
+        .stage-corner.tl { top: 22px; left: 24px; }
+        .stage-corner.tr { top: 22px; right: 24px; text-align: right; }
+        .stage-corner.bl { bottom: 22px; left: 24px; }
+        .stage-corner.br { bottom: 22px; right: 24px; color: var(--orange); }
+
+        .stage-corner.tr::before {
+            content: '';
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #33d17a;
+            margin-right: 8px;
+            box-shadow: 0 0 10px #33d17a;
+            vertical-align: 1px;
+        }
+
+        .stage-product {
+            position: relative;
+            width: min(54%, 400px);
+            animation: float 7s ease-in-out infinite;
+        }
+
+        .stage-product img {
+            display: block;
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 40px 50px rgba(0, 0, 0, 0.6));
+        }
+
+        .stage-product.gcs { width: min(52%, 360px); }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .stage-shadow {
+            position: absolute;
+            bottom: 70px;
+            left: 50%;
+            width: 46%;
+            height: 30px;
+            transform: translateX(-50%);
+            background: radial-gradient(closest-side, rgba(0, 0, 0, 0.8), transparent);
+            filter: blur(6px);
+            z-index: -1;
+        }
+
+        /* hotspots */
+        .hotspot {
+            position: absolute;
+            width: 0;
+            height: 0;
+        }
+
+        .hotspot i {
+            position: absolute;
+            left: -7px;
+            top: -7px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--orange);
+            border: 3px solid rgba(0, 0, 0, 0.6);
+            box-shadow: 0 0 0 0 rgba(255, 149, 0, 0.6);
+            animation: ring 2.2s ease-out infinite;
+        }
+
+        @keyframes ring {
+            0% { box-shadow: 0 0 0 0 rgba(255, 149, 0, 0.55); }
+            100% { box-shadow: 0 0 0 16px rgba(255, 149, 0, 0); }
+        }
+
+        .hotspot span {
+            position: absolute;
+            top: -14px;
+            white-space: nowrap;
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 6px;
+            background: rgba(20, 20, 22, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .hotspot span::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 34px;
+            height: 1px;
+            background: rgba(255, 149, 0, 0.7);
+        }
+
+        .hotspot.r span { left: 48px; }
+        .hotspot.r span::before { right: 100%; }
+        .hotspot.l span { right: 48px; }
+        .hotspot.l span::before { left: 100%; }
+
+        /* hotspot legend (shown on phones, where labels won't fit on the image) */
+        .hs-legend {
+            display: none;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            position: absolute;
+            left: 14px;
+            right: 14px;
+            bottom: 16px;
+        }
+
+        .hs-legend span {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #fff;
+            padding: 6px 11px;
+            border-radius: 999px;
+            background: rgba(20, 20, 22, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .hs-legend span::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--orange);
+        }
+
+        /* drone stage = photo */
+        .sys-stage.photo {
+            background: #000;
+        }
+
+        .sys-stage.photo::before { display: none; }
+
+        .sys-stage.photo > img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            transform: scale(1.02);
+        }
+
+        .sys-stage.photo::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, transparent 30%, transparent 60%, rgba(0, 0, 0, 0.7) 100%);
+            z-index: -1;
+        }
+
+        .sys-stage.photo .stage-corner { color: rgba(255, 255, 255, 0.75); }
+        .sys-stage.photo .stage-corner.br { color: var(--orange); }
+
+        .sys-progress {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 40px;
+        }
+
+        .sys-progress button {
+            all: unset;
+            cursor: pointer;
+            border-top: 1px solid var(--line-dark);
+            padding-top: 16px;
+            position: relative;
+        }
+
+        .sys-progress button::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: 0;
+            height: 1px;
+            width: 0;
+            background: var(--orange);
+        }
+
+        .sys-progress button.active::before {
+            animation: fillbar var(--sys-dur, 9s) linear forwards;
+        }
+
+        .sys-progress button.done::before { width: 100%; }
+
+        @keyframes fillbar { to { width: 100%; } }
+
+        .sys-progress b {
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .sys-progress em {
+            font-style: normal;
+            font-size: 0.82rem;
+            color: var(--muted-dark);
+        }
+
+        /* ===== FIELD PROVEN (bento) ===== */
+        .field {
+            background: #f6f5f2;
+            padding: 120px 40px;
+        }
+
+        .field-inner {
+            max-width: 1320px;
+            margin: 0 auto;
+        }
+
+        .field-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 40px;
+            margin-bottom: 48px;
+        }
+
+        .field-head h2 {
+            margin-top: 22px;
+            font-size: clamp(2.2rem, 4vw, 3.4rem);
+            font-weight: 700;
+            letter-spacing: -0.035em;
+            line-height: 1.08;
+            color: #111;
+        }
+
+        .field-head p {
+            max-width: 420px;
+            color: var(--muted-light);
+            line-height: 1.65;
+        }
+
+        .bento {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-auto-rows: 210px;
+            gap: 16px;
+        }
+
+        .tile {
+            border-radius: 20px;
+            background: #fff;
+            border: 1px solid var(--line-light);
+            padding: 28px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .tile.photo {
+            padding: 0;
+            color: #fff;
+            border: 0;
+        }
+
+        .tile.photo img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.9s cubic-bezier(.2, .7, .2, 1);
+        }
+
+        .tile.photo:hover img { transform: scale(1.04); }
+
+        .tile.photo::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 70%, rgba(0, 0, 0, 0.35));
+        }
+
+        .tile-cap {
+            position: absolute;
+            left: 26px;
+            right: 26px;
+            bottom: 24px;
+            z-index: 1;
+        }
+
+        .tile-cap small {
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--orange);
+        }
+
+        .tile-cap h4 {
+            margin-top: 8px;
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: -0.015em;
+            line-height: 1.3;
+        }
+
+        .tile .big {
+            font-size: 4.2rem;
+            font-weight: 700;
+            letter-spacing: -0.05em;
+            line-height: 1;
+            color: #111;
+        }
+
+        .tile .big sup {
+            font-size: 1.6rem;
+            color: var(--orange);
+            vertical-align: top;
+            margin-left: 4px;
+        }
+
+        .tile .lbl {
+            font-size: 0.95rem;
+            color: var(--muted-light);
+            line-height: 1.5;
+        }
+
+        .tile .tag {
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted-light);
+        }
+
+        .tile.dark {
+            background: var(--ink);
+            border-color: var(--ink);
+        }
+
+        .tile.dark .big { color: #fff; }
+        .tile.dark .lbl { color: #a5a5aa; }
+
+        .tile.orange {
+            background: var(--orange);
+            border-color: var(--orange);
+        }
+
+        .tile.orange .big, .tile.orange .lbl, .tile.orange .tag { color: #1a1000; }
+
+        .t-a { grid-column: span 7; grid-row: span 2; }
+        .t-b { grid-column: span 5; }
+        .t-c { grid-column: span 5; }
+        .t-d { grid-column: span 6; grid-row: span 2; }
+        .t-e { grid-column: span 6; }
+        .t-f { grid-column: span 6; }
+
+        /* ===== TEAM V2 ===== */
+        .team-grid.v2 {
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            align-items: stretch;
+            margin: 20px auto 0;
+            max-width: 900px;
+        }
+
+        .team-grid.v2 .team-member,
+        .team-grid.v2 .team-member:nth-child(1) {
+            grid-column: auto;
+            max-width: none;
+            width: 100%;
+            align-items: stretch;
+            text-align: left;
+        }
+
+        .member-card {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            width: 100%;
+        }
+
+        .member-photo {
+            position: relative;
+            aspect-ratio: 4 / 4.6;
+            border-radius: 22px;
+            overflow: hidden;
+            background:
+                radial-gradient(80% 60% at 50% 100%, rgba(255, 149, 0, 0.18), transparent 70%),
+                #f3f1ec;
+            isolation: isolate;
+        }
+
+        .member-photo::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(160deg, #ffb340 0%, #ff8a00 55%, #f25c1f 100%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: -1;
+        }
+
+        .member-photo img {
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+            object-position: center top;
+            transform: translateX(-50%);
+            transition: transform 0.6s cubic-bezier(.2, .7, .2, 1);
+            filter: grayscale(0.15);
+        }
+
+        .member-card:hover .member-photo::before { opacity: 1; }
+        .member-card:hover .member-photo img { transform: translateX(-50%) scale(1.04); filter: none; }
+
+        .member-photo .idx {
+            position: absolute;
+            top: 18px;
+            left: 20px;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            color: rgba(0, 0, 0, 0.45);
+            letter-spacing: 0.1em;
+        }
+
+        .member-photo .open {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            z-index: 2;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #fff;
+            display: grid;
+            place-items: center;
+            font-size: 1.05rem;
+            color: #111;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            transition: transform 0.4s ease, background 0.4s ease;
+        }
+
+        .member-card:hover .open {
+            transform: rotate(45deg);
+            background: #111;
+            color: #fff;
+        }
+
+        .member-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 18px 4px 0;
+        }
+
+        .member-meta h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #111;
+        }
+
+        .member-meta p {
+            margin-top: 4px;
+            font-size: 0.9rem;
+            color: var(--muted-light);
+        }
+
+        .member-meta .view {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--orange-deep);
+            padding-top: 6px;
+            opacity: 0;
+            transform: translateX(-6px);
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .member-card:hover .view { opacity: 1; transform: none; }
+
+        /* ===== MISSION-CRITICAL DATA ===== */
+        .mvd {
+            background: #fff;
+            padding: 120px 40px 90px;
+        }
+
+        .mvd-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .mvd-copy h2 {
+            margin: 22px 0 22px;
+            font-size: clamp(2rem, 3.6vw, 3rem);
+            font-weight: 700;
+            line-height: 1.12;
+            letter-spacing: -0.03em;
+            color: #111;
+        }
+
+        .mvd-copy h2 span { color: var(--orange); }
+
+        .mvd-copy p {
+            font-size: 1.08rem;
+            line-height: 1.7;
+            color: #4a4a4a;
+            max-width: 480px;
+        }
+
+        .mvd-points {
+            list-style: none;
+            border-top: 1px solid var(--line-light);
+        }
+
+        .mvd-points li {
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            padding: 24px 0;
+            border-bottom: 1px solid var(--line-light);
+        }
+
+        .mvd-points .tick {
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(255, 149, 0, 0.12);
+            position: relative;
+            margin-top: 2px;
+        }
+
+        .mvd-points .tick::after {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 6px;
+            width: 6px;
+            height: 11px;
+            border: solid var(--orange-deep);
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        .mvd-points b {
+            display: block;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #111;
+        }
+
+        .mvd-points p {
+            margin-top: 3px;
+            color: var(--muted-light);
+            font-size: 0.98rem;
+        }
+
+        .mvd .footer-tagline { margin-top: 60px; }
+
+        /* ===== RECOGNITION ===== */
+        .recog-head {
+            margin: 90px 0 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 30px;
+        }
+
+        .recog-head h3 {
+            margin-top: 18px;
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: #111;
+        }
+
+        .recog-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .recog-card {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            background: #fff;
+            border: 1px solid var(--line-light);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .recog-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.07);
+        }
+
+        .recog-card .ph {
+            aspect-ratio: 16 / 10;
+            background: #ebe8e2;
+            overflow: hidden;
+        }
+
+        .recog-card .ph img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .recog-card .body { padding: 20px 22px 24px; }
+
+        .recog-card small {
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--orange-deep);
+        }
+
+        .recog-card h4 {
+            margin-top: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            line-height: 1.4;
+            color: #111;
+        }
+
+        .recog-card.press .ph {
+            background: #fff;
+            border-bottom: 1px solid var(--line-light);
+        }
+
+        .recog-card.press .ph img {
+            object-fit: contain;
+            padding: 10px;
+        }
+
+        .recog-card.empty .ph {
+            display: grid;
+            place-items: center;
+            color: #a0a0a6;
+            font-size: 0.9rem;
+            border-bottom: 1px dashed rgba(0, 0, 0, 0.12);
+        }
+
+        .recog-card.empty h4 { color: #a0a0a6; font-weight: 500; }
+
+        /* field photo slideshow */
+        .slides { position: absolute; inset: 0; }
+
+        .slides img {
+            opacity: 0;
+            transition: opacity 1.2s ease, transform 6s ease !important;
+        }
+
+        .slides img.on { opacity: 1; }
+
+        .slide-dots {
+            position: absolute;
+            left: 24px;
+            bottom: 22px;
+            z-index: 2;
+            display: flex;
+            gap: 6px;
+        }
+
+        .slide-dots i {
+            width: 22px;
+            height: 3px;
+            border-radius: 2px;
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .slide-dots i.on { background: var(--orange); }
+
+        @media (max-width: 900px) {
+            .mvd { padding: 80px 20px 60px; }
+            .mvd-inner { grid-template-columns: 1fr; gap: 40px; }
+            .recog-grid { grid-template-columns: 1fr 1fr; }
+            .recog-head { flex-direction: column; align-items: flex-start; }
+        }
+
+        /* scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.9s cubic-bezier(.2, .7, .2, 1), transform 0.9s cubic-bezier(.2, .7, .2, 1);
+        }
+
+        .reveal.in { opacity: 1; transform: none; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal { opacity: 1; transform: none; transition: none; }
+            .marquee-track, .stage-product, .hotspot i { animation: none; }
+        }
+
+        /* responsive */
+        @media (max-width: 1100px) {
+            .sys-panel { grid-template-columns: 1fr; gap: 36px; }
+            .sys-panel.active { display: grid; }
+            .sys-stage { min-height: 520px; order: -1; }
+            .system-head { flex-direction: column; align-items: flex-start; }
+            .bento { grid-template-columns: repeat(6, 1fr); }
+            .t-a { grid-column: span 6; }
+            .t-b, .t-c, .t-e, .t-f { grid-column: span 3; }
+            .t-d { grid-column: span 6; }
+        }
+
+        @media (max-width: 768px) {
+            .partners { padding: 40px 0 34px; }
+            .marquee-track { gap: 54px; padding-right: 54px; }
+            .marquee-track img { height: 32px; }
+            .marquee-track img.tall { height: 44px; }
+            .statement { padding: 80px 20px; }
+            .statement-meta { grid-template-columns: 1fr; }
+            .statement-meta div, .statement-meta div + div { padding: 18px 0; border-left: 0; border-bottom: 1px solid var(--line-light); }
+            .system { padding: 80px 20px; }
+            .sys-tabs { width: 100%; overflow-x: auto; }
+            .sys-tab { padding: 9px 12px; white-space: nowrap; font-size: 0.82rem; }
+            .stage-corner.tr, .stage-corner.bl { display: none; }
+            .sys-stage { min-height: 460px; border-radius: 18px; padding-bottom: 70px; }
+            .stage-product { width: 62%; }
+            .stage-product.gcs { width: 54%; }
+            .stage-corner.br { display: none; }
+            .hotspot span { display: none; }
+            .hs-legend { display: flex; }
+            .sys-progress { display: none; }
+            .field { padding: 80px 20px; }
+            .field-head { flex-direction: column; align-items: flex-start; }
+            .bento { grid-template-columns: 1fr; grid-auto-rows: auto; gap: 12px; }
+            .t-a { grid-column: auto; grid-row: auto; height: 260px; }
+            .t-b, .t-c { grid-column: auto; min-height: 0; gap: 18px; }
+            .recog-grid { grid-template-columns: 1fr !important; }
+            .tile .big { font-size: 2.8rem; }
+            .team-grid.v2 { grid-template-columns: 1fr; gap: 30px; max-width: 250px; }
+        }
     </style>
 </head>
 <body>
     <nav>
         <div class="nav-logo">
-            <img src="logo.png" alt="HeliousAI Logo">
+            <a href="index.html"><img src="assets/logo-white.png" alt="HeliousAI"></a>
         </div>
         <div class="menu-toggle" onclick="toggleMenu()">
             <span></span>
@@ -1470,12 +2738,13 @@
                 <li><a href="#solutions" onclick="closeMenu()">Solutions</a></li>
                 <li><a href="roadmap.html" onclick="closeMenu()">Technology</a></li>
                 <li><a href="#mission" onclick="closeMenu()">Mission</a></li>
+                <li><a href="#team" onclick="closeMenu()">Team</a></li>
                 <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
             </ul>
         </div>
         <div class="nav-right">
             <a href="#login" class="nav-login"></a>
-            <button class="nav-demo">Get in Touch</button>
+            <button class="nav-demo" onclick="location.href='mailto:prakhar@heliousai.com?subject=HeliousAI%20%E2%80%94%20Demo%20request'">Get in Touch</button>
         </div>
     </nav>
 
@@ -1484,9 +2753,21 @@
             <source src="hrto-bg-vid.mp4" type="video/mp4">
         </video>
         <div class="hero-content">
-            <h1>See Through The <span class="highlight">Noise</span><br>Real-Time AI Defense Clarity</h1>
-            <p>Field-validated, canopy-penetrating AI for tactical advantage in complex terrain</p>
-            <div class="hero-buttons"></div>
+            <h1>Make the Invisible,<br><span class="highlight">Visible</span></h1>
+            <a href="#about" class="see-more" aria-label="See more">See more<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></a>
+        </div>
+    </section>
+
+
+    <section class="statement" id="about">
+        <div class="statement-inner reveal">
+            <span class="eyebrow">About HeliousAI</span>
+            <h2>We build AI perception systems that work in visually-denied environments: <em>defense, wildlife, infrastructure.</em></h2>
+            <div class="statement-meta">
+                <div><span>Origin</span><strong>Researched &amp; built in India</strong></div>
+                <div><span>Validation</span><strong>Live operations, Indian Army</strong></div>
+                <div><span>Capability</span><strong>Day, night &amp; all-weather</strong></div>
+            </div>
         </div>
     </section>
 
@@ -1529,24 +2810,6 @@
         </div>
     </section>
 
-    <section class="data-section">
-        <div class="section-wrapper">
-            <div class="data-visual">
-                <img src="leftsection3.png" alt="AOS Technology">
-            </div>
-            <div class="data-content">
-                <h2>The Most Valuable Data for Mission-Critical Defense</h2>
-                <p>Advanced AI Optical System delivers unprecedented tactical clarity through complex terrain where concealment was once an advantage.</p>
-                <ul class="data-bullets">
-                    <li>3X better detection in dense vegetation and complex terrain</li>
-                    <li>AI-driven threat recognition and tactical analysis</li>
-                    <li>Field-validated across Indian defense operations</li>
-                    <li>Real-time decision support for command centers</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
     <section class="focus-section">
         <div class="focus-wrapper">
             <div class="focus-content">
@@ -1568,50 +2831,106 @@
         </div>
     </section>
 
-    <section class="mission-section">
-        <div class="mission-wrap">
-            <div class="section-header">
-                <h2>Are You Mission-Ready?</h2>
-                <p>In dense, unpredictable environments, success depends on uncovering the unseen. HeliousAI empowers your team to detect, plan, and act real time, anywhere.</p>
+    <section class="mvd" id="mission">
+        <div class="mvd-inner reveal">
+            <div class="mvd-copy">
+                <span class="eyebrow">Mission-ready</span>
+                <h2>The Most Valuable Data for <span>Mission-Critical Defense</span></h2>
+                <p>Advanced AI Optical System delivers unprecedented tactical clarity through complex terrain where concealment was once an advantage.</p>
             </div>
-            <div class="grid">
-                <div class="left-card" id="mainCard" data-video="Create_a_1215_202511131813_izvlw.mp4" data-title="Penetrating Foliage with Optical Sectioning" data-desc="HeliousAI's airborne optical sectioning (AOS) reveals the previously invisible, extracting actionable intelligence through dense forest canopies." data-label="Optical Sectioning" onclick="switchVideo(this)">
-                    <video autoplay loop muted playsinline>
-                        <source src="Create_a_1215_202511131813_izvlw.mp4" type="video/mp4">
-                    </video>
-                    <div class="left-info">
-                        <h3>Penetrating Foliage with Optical Sectioning</h3>
-                        <p>HeliousAI's airborne optical sectioning (AOS) reveals the previously invisible, extracting actionable intelligence through dense forest canopies.</p>
-                    </div>
+            <ul class="mvd-points">
+                <li><span class="tick"></span><div><b>3X better detection</b><p>in dense vegetation and complex terrain</p></div></li>
+                <li><span class="tick"></span><div><b>AI-driven threat recognition</b><p>and tactical analysis</p></div></li>
+                <li><span class="tick"></span><div><b>Field-validated</b><p>across Indian defense operations</p></div></li>
+                <li><span class="tick"></span><div><b>Real-time decision support</b><p>for command centers</p></div></li>
+            </ul>
+        </div>
+        <div class="footer-tagline">"Every mission, every platform. HeliousAI turns the unseen into operational certainty."</div>
+    </section>
+
+    <!-- ===== THE HELIOUS SYSTEM ===== -->
+    <!-- NOTE: spec values below are design placeholders — replace with real numbers -->
+    <section class="system" id="solutions">
+        <div class="system-inner">
+            <div class="system-head reveal">
+                <div>
+                    <span class="eyebrow">The Prakhar System</span>
+                    <h2>From sensor to decision.<br><span>One indigenous stack.</span></h2>
                 </div>
-                <div class="right-col" id="rightCol">
-                    <div class="square" data-video="Create_a_short_202511131557 (1)-vmake.mp4" data-title="E-AOS Imaging Module" data-desc="Advanced imaging technology that captures thermal signatures through dense vegetation, providing unparalleled visibility in challenging environments." data-label="E-AOS Imaging Module" onclick="switchVideo(this)">
-                        <video autoplay loop muted playsinline>
-                            <source src="Create_a_short_202511131557 (1)-vmake.mp4" type="video/mp4">
-                        </video>
-                        <div class="overlay">
-                            <h6>E-AOS Imaging Module</h6>
-                        </div>
-                    </div>
-                    <div class="square" data-video="canopy2.mp4" data-title="Helious VTOL Drone" data-desc="Vertical take-off and landing drone platform designed for tactical surveillance missions in dense terrain and urban environments." data-label="Helious VTOL Drone" onclick="switchVideo(this)">
-                        <video autoplay loop muted playsinline>
-                            <source src="canopy2.mp4" type="video/mp4">
-                        </video>
-                        <div class="overlay">
-                            <h6>Helious VTOL Drone</h6>
-                        </div>
-                    </div>
-                    <div class="square" data-video="3_eaos_software_202511131554 (1).mp4" data-title="Indigenous Upgrade" data-desc="Fully indigenous AI-powered software suite for real-time threat detection, classification, and tactical decision support systems." data-label="Indigenous Upgrade" onclick="switchVideo(this)">
-                        <video autoplay loop muted playsinline>
-                            <source src="3_eaos_software_202511131554 (1).mp4" type="video/mp4">
-                        </video>
-                        <div class="overlay">
-                            <h6>Indigenous Upgrade</h6>
-                        </div>
-                    </div>
+                <div class="sys-tabs" role="tablist">
+                    <button class="sys-tab active" data-panel="payload" role="tab">Payload</button>
+                    <button class="sys-tab" data-panel="gcs" role="tab">Ground Control</button>
                 </div>
             </div>
-            <div class="footer-tagline">"Every mission, every platform. HeliousAI turns the unseen into operational certainty."</div>
+
+            <!-- PAYLOAD -->
+            <div class="sys-panel active" id="panel-payload" role="tabpanel">
+                <div class="sys-specs">
+                    <h3>Helious Payload</h3>
+                    <p>A thermal-optical sensor head that flies a synthetic aperture over the canopy and computationally strips vegetation away, revealing what's hidden beneath in near real-time.</p>
+                    <ul class="spec-table">
+                        <li><span class="k">Core</span><span class="v">LWIR</span></li>
+                        <li><span class="k">Processing</span><span class="v">On-board edge AI</span></li>
+                        <li><span class="k">Datalink</span><span class="v">Dual-antenna, encrypted</span></li>
+                        <li><span class="k">Weight</span><span class="v">&lt; 1.5 kg</span></li>
+                        <li><span class="k">Integration</span><span class="v">Platform-agnostic mount</span></li>
+                        <li><span class="k">Origin</span><span class="v">100% indigenous</span></li>
+                    </ul>
+                    <div class="sys-actions">
+                        <a class="btn-pill solid" href="mailto:prakhar@heliousai.com?subject=Helious%20Payload%20%E2%80%94%20Spec%20sheet">Request spec sheet <span class="arr">&rarr;</span></a>
+                        <a class="btn-pill ghost" href="mailto:prakhar@heliousai.com?subject=Field%20demo%20request">Book a field demo</a>
+                    </div>
+                </div>
+                <div class="sys-stage">
+                    <span class="stage-corner tr">Flight-ready</span>
+                    <span class="stage-corner br">Made in India</span>
+                    <div class="stage-product">
+                        <img src="assets/product/payload.webp" alt="Helious sensor payload">
+                        <div class="hotspot l" style="left:23%; top:77%"><i></i><span>Thermal lens</span></div>
+                        <div class="hotspot l" style="left:22%; top:41%"><i></i><span>Optical sensor array</span></div>
+                        <div class="hotspot l" style="left:6%; top:12%"><i></i><span>Encrypted datalink</span></div>
+                        <div class="hotspot r" style="left:72%; top:55%"><i></i><span>Edge AI compute</span></div>
+                    </div>
+                    <div class="stage-shadow"></div>
+                </div>
+            </div>
+
+            <!-- GCS -->
+            <div class="sys-panel" id="panel-gcs" role="tabpanel">
+                <div class="sys-specs">
+                    <h3>Rugged GCS</h3>
+                    <p>A field-deployable command case that turns raw sensor data into target alerts with type, confidence and grid reference for the operator on the ground.</p>
+                    <ul class="spec-table">
+                        <li><span class="k">Enclosure</span><span class="v">Rugged, sealed hard case</span></li>
+                        <li><span class="k">Display</span><span class="v">Sunlight-readable screen</span></li>
+                        <li><span class="k">Output</span><span class="v">Target type, confidence, grid</span></li>
+                        <li><span class="k">Modes</span><span class="v">Thermal / fused / AOS</span></li>
+                        <li><span class="k">Connectivity</span><span class="v">Works fully offline</span></li>
+                        <li><span class="k">Input</span><span class="v">Integrated keyboard &amp; trackpad</span></li>
+                        <li><span class="k">Security</span><span class="v">Biometric access</span></li>
+                    </ul>
+                    <div class="sys-actions">
+                        <a class="btn-pill solid" href="mailto:prakhar@heliousai.com?subject=Helious%20GCS%20%E2%80%94%20Spec%20sheet">Request spec sheet <span class="arr">&rarr;</span></a>
+                        <a class="btn-pill ghost" href="mailto:prakhar@heliousai.com?subject=Field%20demo%20request">Book a field demo</a>
+                    </div>
+                </div>
+                <div class="sys-stage">
+                    <span class="stage-corner tr">Target detected</span>
+                    <span class="stage-corner br">Made in India</span>
+                    <div class="stage-product gcs">
+                        <img src="assets/product/gcs.webp" alt="HeliousAI rugged ground control station">
+                        <div class="hotspot r" style="left:52%; top:22%"><i></i><span>Live AOS feed</span></div>
+                        <div class="hotspot l" style="left:18%; top:31%"><i></i><span>Target alert + grid ref</span></div>
+                        <div class="hotspot r" style="left:85%; top:68%"><i></i><span>Biometric lock</span></div>
+                    </div>
+                    <div class="stage-shadow"></div>
+                </div>
+            </div>
+
+            <div class="sys-progress">
+                <button class="active" data-panel="payload"><b>Payload</b><em>Sees through the canopy</em></button>
+                <button data-panel="gcs"><b>Ground Control</b><em>Turns data into decisions</em></button>
+            </div>
         </div>
     </section>
 
@@ -1666,62 +2985,151 @@
         </div>
     </section>
 
-    <section class="team-section">
+    <!-- ===== PROVEN IN THE FIELD ===== -->
+    <section class="field" id="proven">
+        <div class="field-inner">
+            <div class="field-head reveal">
+                <div>
+                    <span class="eyebrow">Proven in the field</span>
+                    <h2>Tested where<br>it actually matters.</h2>
+                </div>
+                <p>From December 2025 to May 2026 we demonstrated our working prototype to the Indian Army's White Knight Corps in live operation conditions.</p>
+            </div>
+            <div class="bento reveal">
+                <!-- Field photo slideshow: add more <img> tags here, they rotate automatically -->
+                <div class="tile photo t-a">
+                    <div class="slides">
+                        <img src="assets/field/army-demo.webp" alt="HeliousAI field demonstration" class="on">
+                    </div>
+                </div>
+                <div class="tile dark t-b">
+                    <span class="tag">Surveillance speed</span>
+                    <div>
+                        <div class="big">20&times;</div>
+                        <div class="lbl">faster than ground patrols in forested terrain</div>
+                    </div>
+                </div>
+                <div class="tile t-c">
+                    <span class="tag">Built in India</span>
+                    <div>
+                        <div class="big">100%</div>
+                        <div class="lbl">indigenous software stack</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="recog-head reveal">
+                <div>
+                    <span class="eyebrow">Recognition</span>
+                    <h3>Awards &amp; Recognition</h3>
+                </div>
+            </div>
+            <!-- Recognition cards: copy a card to add an award or news article.
+                 For press, set href to the article link and the image to a screenshot/photo. -->
+            <div class="recog-grid reveal">
+                <a class="recog-card">
+                    <div class="ph"><img src="assets/field/campus-to-market.png" alt="HeliousAI receiving the Campus to Market award"></div>
+                    <div class="body">
+                        <small>Award</small>
+                        <h4>&#8377;10 Lakh award, Campus to Market, Delhi Startup Yuva Festival 2026</h4>
+                    </div>
+                </a>
+                <a class="recog-card press" href="https://hindi.news18.com/news/business/success-story-delhi-two-youth-made-indian-army-helios-ai-company-drone-defense-system-sena-ki-help-local18-ws-l-10108332.html" target="_blank" rel="noopener">
+                    <div class="ph"><img src="assets/press/news18-hindi.webp" alt="News18 Hindi article on HeliousAI"></div>
+                    <div class="body">
+                        <small>News18 Hindi &middot; Local18</small>
+                        <h4>Delhi duo builds a drone defence system with the Indian Army</h4>
+                    </div>
+                </a>
+                <a class="recog-card press" href="https://timesofindia.indiatimes.com/city/delhi/super-6-from-defence-to-deep-tech-young-guns-stun-at-startup-festival/articleshow/126532724.cms" target="_blank" rel="noopener">
+                    <div class="ph"><img src="assets/press/times-of-india.webp" alt="Times of India article"></div>
+                    <div class="body">
+                        <small>The Times of India</small>
+                        <h4>Super 6! From defence to deep tech, young guns stun at startup festival</h4>
+                    </div>
+                </a>
+                <a class="recog-card press" href="https://b2b.economictimes.indiatimes.com/news/entrepreneur/delhi-startup-yuva-festival-2026-highlights-innovative-solutions-for-defence-tech-and-sustainability/126543846" target="_blank" rel="noopener">
+                    <div class="ph"><img src="assets/press/et-entrepreneur.webp" alt="ET Entrepreneur article"></div>
+                    <div class="body">
+                        <small>ET Entrepreneur</small>
+                        <h4>Delhi Startup Yuva Festival 2026: Six innovations selected for defence</h4>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="partners" aria-label="Partners and clients">
+        <div class="partners-label">Partners &amp; Clients</div>
+        <div class="marquee">
+            <div class="marquee-track">
+                <img src="assets/partners/flir.png" alt="FLIR" class="short">
+                <img src="assets/partners/tesscorn.png" alt="Tesscorn">
+                <img src="assets/partners/mapmyindia.png" alt="MapmyIndia" class="short">
+                <img src="assets/partners/hoverit.png" alt="Hoverit" class="tall">
+                <img src="assets/army-emblem.png" alt="Indian Army" class="tall">
+                <img src="assets/partners/msit.png" alt="Maharaja Surajmal Institute of Technology" class="tall">
+            </div>
+            <div class="marquee-track" aria-hidden="true">
+                <img src="assets/partners/flir.png" alt="" class="short">
+                <img src="assets/partners/tesscorn.png" alt="">
+                <img src="assets/partners/mapmyindia.png" alt="" class="short">
+                <img src="assets/partners/hoverit.png" alt="" class="tall">
+                <img src="assets/army-emblem.png" alt="" class="tall">
+                <img src="assets/partners/msit.png" alt="" class="tall">
+            </div>
+        </div>
+    </section>
+
+    <section class="team-section" id="team">
         <div class="team-container">
-            <div class="team-header">
-                <h2>Meet the Team</h2>
+            <div class="team-header reveal">
+                <span class="eyebrow">The people</span>
+                <h2 style="margin-top:18px">Meet the Team</h2>
                 <p>People behind HeliousAI who are dedicated to revolutionizing defense technology and saving lives.</p>
             </div>
-            <div class="team-grid">
+            <div class="team-grid v2 reveal">
                 <div class="team-member">
-                    <div class="member-image-wrapper">
-                        <div class="member-image">
-                            <img src="ravisir-removed.png" alt="Ravinder Pal">
-                        </div>
-                    </div>
-                    <div class="member-info">
-                        <h3>Ravinder Pal</h3>
-                        <div class="member-role">Chief Visionary Officer</div>
-                    </div>
-                </div>
-                <div class="team-member">
-                    <div class="member-image-wrapper">
-                        <div class="member-image">
+                    <a class="member-card" href="team.html?m=prakhar">
+                        <div class="member-photo">
+                            <span class="open">&#8599;</span>
                             <img src="prakhar-removedbg.png" alt="Prakhar Tripathi">
                         </div>
-                    </div>
-                    <div class="member-info">
-                        <h3>Prakhar Tripathi</h3>
-                        <div class="member-role">Founder</div>
-                    </div>
+                        <div class="member-meta">
+                            <div><h3>Prakhar Tripathi</h3><p>Founder &amp; CEO</p></div>
+                            <span class="view">Profile</span>
+                        </div>
+                    </a>
                 </div>
                 <div class="team-member">
-                    <div class="member-image-wrapper">
-                        <div class="member-image">
-                            <img src="tushar-removedbg.png" alt="Tushar Gothwal">
+                    <a class="member-card" href="team.html?m=tushar">
+                        <div class="member-photo">
+                            <span class="open">&#8599;</span>
+                            <img src="assets/team-tushar.webp" alt="Tushar Gothwal">
                         </div>
-                    </div>
-                    <div class="member-info">
-                        <h3>Tushar Gothwal</h3>
-                        <div class="member-role">Co-founder</div>
-                    </div>
+                        <div class="member-meta">
+                            <div><h3>Tushar Gothwal</h3><p>Co-founder &amp; COO</p></div>
+                            <span class="view">Profile</span>
+                        </div>
+                    </a>
                 </div>
                 <div class="team-member">
-                    <div class="member-image-wrapper">
-                        <div class="member-image">
-                            <img src="kritika.png" alt="Kritika Singh">
+                    <a class="member-card" href="team.html?m=ravinder">
+                        <div class="member-photo">
+                            <span class="open">&#8599;</span>
+                            <img src="assets/team-ravinder.webp" alt="Ravinder Pal">
                         </div>
-                    </div>
-                    <div class="member-info">
-                        <h3>Kritika Singh</h3>
-                        <div class="member-role">Core Member</div>
-                    </div>
+                        <div class="member-meta">
+                            <div><h3>Ravinder Pal</h3><p>Chief Visionary Officer</p></div>
+                            <span class="view">Profile</span>
+                        </div>
+                    </a>
                 </div>
             </div>
         </div>
     </section>
 
-    <footer class="footer">
+    <footer class="footer" id="contact">
         <div class="footer-logo">
             <img src="logo.png" alt="HeliousAI Logo">
             <p class="tagline">Saving lives by eliminating uncertainty.</p>
@@ -1734,7 +3142,8 @@
                     <li><a href="#about">About Us</a></li>
                     <li><a href="#solutions">Solutions</a></li>
                     <li><a href="roadmap.html">Technology</a></li>
-                    <li><a href="#">Mission</a></li>
+                    <li><a href="#mission">Mission</a></li>
+                    <li><a href="#team">Team</a></li>
                 </ul>
             </div>
 
@@ -1742,7 +3151,9 @@
                 <h4>Contact</h4>
                 <ul>
                     <li><a href="mailto:prakhar@heliousai.com">prakhar@heliousai.com</a></li>
+                    <li><a href="mailto:tushargothwal03@gmail.com">tushargothwal03@gmail.com</a></li>
                     <li><a href="tel:+918800271854">+91 88002 71854</a></li>
+                    <li><a href="tel:+918448030880">+91 84480 30880</a></li>
                 </ul>
             </div>
 
@@ -1756,7 +3167,7 @@
         </div>
 
         <div class="footer-bottom">
-            © 2025 HeliousAI Pvt. Ltd. All rights reserved. A Make in India Initiative.
+            © 2026 HeliousAI Pvt. Ltd. All rights reserved.<br>A Make in India Initiative.
         </div>
     </footer>
 
@@ -1836,9 +3247,12 @@
             const navCenter = document.querySelector('.nav-center');
             const navRight = document.querySelector('.nav-right');
             const menuToggle = document.querySelector('.menu-toggle');
-            navCenter.classList.toggle('active');
-            navRight.classList.toggle('active');
-            menuToggle.classList.toggle('active');
+            const open = !navCenter.classList.contains('active');
+            navCenter.classList.toggle('active', open);
+            navRight.classList.toggle('active', open);
+            menuToggle.classList.toggle('active', open);
+            document.querySelector('nav').classList.toggle('menu-open', open);
+            document.body.style.overflow = open ? 'hidden' : '';
         }
 
         function closeMenu() {
@@ -1848,6 +3262,8 @@
             navCenter.classList.remove('active');
             navRight.classList.remove('active');
             menuToggle.classList.remove('active');
+            document.querySelector('nav').classList.remove('menu-open');
+            document.body.style.overflow = '';
         }
 
         function closeModal() {
@@ -1855,13 +3271,73 @@
         }
 
         document.addEventListener('DOMContentLoaded', function() {
-            const solutionsLink = document.querySelector('a[href="#solutions"]');
-            if (solutionsLink) {
-                solutionsLink.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    document.getElementById('comingSoonModal').classList.add('active');
+            // ---- System tabs (payload / GCS / drone) with auto-advance ----
+            const order = ['payload', 'gcs'];
+            const DUR = 9000;
+            let current = 0, timer = null, userTook = false;
+            const system = document.querySelector('.system');
+            const bars = document.querySelectorAll('.sys-progress button');
+
+            function showPanel(name) {
+                current = order.indexOf(name);
+                document.querySelectorAll('.sys-tab').forEach(t => t.classList.toggle('active', t.dataset.panel === name));
+                document.querySelectorAll('.sys-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + name));
+                bars.forEach((b, i) => {
+                    b.classList.remove('active', 'done');
+                    void b.offsetWidth; // restart bar animation
+                    if (i < current) b.classList.add('done');
+                    if (i === current && !userTook) b.classList.add('active');
+                    if (i === current && userTook) b.classList.add('done');
                 });
             }
+
+            function schedule() {
+                clearTimeout(timer);
+                if (userTook) return;
+                timer = setTimeout(() => { showPanel(order[(current + 1) % order.length]); schedule(); }, DUR);
+            }
+
+            document.querySelectorAll('.sys-tab, .sys-progress button').forEach(btn => {
+                btn.addEventListener('click', () => { userTook = true; clearTimeout(timer); showPanel(btn.dataset.panel); });
+            });
+            system.style.setProperty('--sys-dur', DUR + 'ms');
+
+            // start auto-advance only once the section is on screen
+            new IntersectionObserver((entries, obs) => {
+                if (entries[0].isIntersecting) { showPanel('payload'); schedule(); obs.disconnect(); }
+            }, { threshold: 0.35 }).observe(system);
+
+            // ---- Hotspot names as a legend (visible on phones) ----
+            document.querySelectorAll('.sys-stage').forEach(stage => {
+                const names = [...stage.querySelectorAll('.hotspot span')].map(sp => sp.textContent);
+                if (!names.length) return;
+                const legend = document.createElement('div');
+                legend.className = 'hs-legend';
+                names.forEach(n => legend.appendChild(Object.assign(document.createElement('span'), { textContent: n })));
+                stage.appendChild(legend);
+            });
+
+            // ---- Field photo slideshow (only runs with 2+ photos) ----
+            document.querySelectorAll('.slides').forEach(box => {
+                const imgs = box.querySelectorAll('img');
+                if (imgs.length < 2) return;
+                const dots = document.createElement('div');
+                dots.className = 'slide-dots';
+                imgs.forEach((_, i) => dots.appendChild(Object.assign(document.createElement('i'), { className: i ? '' : 'on' })));
+                box.parentElement.appendChild(dots);
+                let k = 0;
+                setInterval(() => {
+                    imgs[k].classList.remove('on'); dots.children[k].classList.remove('on');
+                    k = (k + 1) % imgs.length;
+                    imgs[k].classList.add('on'); dots.children[k].classList.add('on');
+                }, 4500);
+            });
+
+            // ---- Scroll reveal ----
+            const io = new IntersectionObserver(entries => {
+                entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+            }, { threshold: 0.12 });
+            document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
             document.getElementById('comingSoonModal').addEventListener('click', function(e) {
                 if (e.target === this) {
